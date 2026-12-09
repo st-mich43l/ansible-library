@@ -70,6 +70,15 @@ projects:
     compose_template: docker-compose.yml.j2
     expected_services: 1              # frontend only (no secret env)
 
+  # Official website: one unprivileged static server on the routing network.
+  apexvoid-web:
+    mode: image
+    repo_dir: apexvoid-web
+    source: deployment-template
+    compose_template: docker-compose.yml.j2
+    expected_services: 1
+    required_services: [apexvoid-web]
+
   # Static product website (apexvoid-photobooth `webpage` branch): one Nginx
   # container serving pre-built HTML. Public at https://photobooth.apexvoid.net
   # via the routing project. No secrets.
