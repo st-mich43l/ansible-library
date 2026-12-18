@@ -199,9 +199,10 @@ photobooth_release_max_versions: "{{ (photobooth_release_archive_keep | int) + 1
 deploy_target_known_hosts: "[217.216.74.8]:51022 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBdLVO54xvVGRj1MoNPSojPplirfJ8TsknYOa/TYvOAS"
 
 # apexvoid-occult backend runtime config (non-secret; env injected via compose template)
-apexvoid_occult_gemini_model: "gemini-3.6-flash"
+apexvoid_occult_gemini_model: "gemini-4-hydrogen"
+apexvoid_occult_gemini_thinking_level: "medium"
 apexvoid_occult_gemini_thinking_budget: "8192"
-apexvoid_occult_gemini_max_output_tokens: "24576"
+apexvoid_occult_gemini_max_output_tokens: "65536"
 apexvoid_occult_allow_origins: "https://apexvoid.net,https://fate.apexvoid.net"
 
 # --- Secret indirection (values come from vault.yml) --------------------------
