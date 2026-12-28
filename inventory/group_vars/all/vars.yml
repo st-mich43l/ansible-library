@@ -52,6 +52,7 @@ projects:
       TRADING_HOST: "{{ trading_host }}"
       LEDGER_HOST: "{{ ledger_host }}"
       PHOTOBOOTH_HOST: "{{ photobooth_host }}"
+      REFAULT_HOST: "{{ refault_host }}"
       VOID_OCCULT_CERT_NAME: "{{ void_occult_cert_name }}"
       CERTBOT_ADDITIONAL_DOMAINS: "{{ certbot_additional_domains }}"
 
@@ -78,6 +79,17 @@ projects:
     compose_template: docker-compose.yml.j2
     expected_services: 1
     required_services: [apexvoid-web]
+
+  # Refault website (static): one unprivileged static server on the routing
+  # network. Public at https://refaultlab.apexvoid.net via the routing project.
+  # No secrets; the labs themselves never run on this host.
+  apexvoid-refault-web:
+    mode: image
+    repo_dir: apexvoid-refault-web
+    source: deployment-template
+    compose_template: docker-compose.yml.j2
+    expected_services: 1
+    required_services: [apexvoid-refault-web]
 
   # Static product website (apexvoid-photobooth `webpage` branch): one Nginx
   # container serving pre-built HTML. Public at https://photobooth.apexvoid.net
@@ -168,8 +180,9 @@ fate_host: fate.apexvoid.net
 trading_host: trading.apexvoid.net
 ledger_host: ledger.apexvoid.net
 photobooth_host: photobooth.apexvoid.net
+refault_host: refaultlab.apexvoid.net
 void_occult_cert_name: apexvoid.net
-certbot_additional_domains: "fate.apexvoid.net trading.apexvoid.net ledger.apexvoid.net photobooth.apexvoid.net"
+certbot_additional_domains: "fate.apexvoid.net trading.apexvoid.net ledger.apexvoid.net photobooth.apexvoid.net refaultlab.apexvoid.net"
 
 # --- ApexVoid Photobooth release distribution (WEB-2) -------------------------
 # One authoritative storage root. The publisher (playbooks/publish-photobooth-release.yml),
